@@ -1,0 +1,18 @@
+[global]
+
+exclude = [
+  ".git",
+  "target",
+  ".venv",
+  "build",
+]
+
+respect_gitignore = true
+
+disable = [
+  "MD033",
+]
+
+[per-file-ignores]
+"README.md" = ["MD013"]
+"generator/README.md" = ["MD013"]

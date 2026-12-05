@@ -1,0 +1,32 @@
+line-length = 100
+preview = true
+target-version = "py314"
+
+extend-exclude = [".agents"]
+
+[lint]
+extend-select = ["unused-async"]
+fixable = ["ALL"]
+select = [
+  "E",
+  "F",
+  "UP",
+  "B",
+  "I",
+  "SIM",
+  "S",
+  "RUF",
+  "PTH",
+  "C4",
+  "ARG",
+  "G",
+  "ANN",
+]
+
+[lint.per-file-ignores]
+"**/tests/**/*.py" = ["assert"]
+"generator/src/symbolon/model/client/*.py" = ["hardcoded-password-string"]
+"generator/src/symbolon/reading/conformance/kind.py" = ["hardcoded-password-string"]
+
+[lint.isort]
+known-first-party = ["symbolon"]
