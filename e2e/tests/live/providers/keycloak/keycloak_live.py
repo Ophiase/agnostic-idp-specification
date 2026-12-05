@@ -9,10 +9,10 @@ from agnids.model.client.grant import Grant
 from agnids.model.names import AudienceName
 from live.dev_user import DevUser
 from live.issued_token import IssuedToken
-from live.keycloak.client_assertion import ClientAssertion
-from live.keycloak.keycloak_admin import KeycloakAdmin
-from live.keycloak.keycloak_login import KeycloakLogin
 from live.live_provider import LiveProvider
+from live.providers.keycloak.client_assertion import ClientAssertion
+from live.providers.keycloak.keycloak_admin import KeycloakAdmin
+from live.providers.keycloak.keycloak_login import KeycloakLogin
 
 ASSERTION_TYPE = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"
 

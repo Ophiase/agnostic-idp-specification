@@ -12,7 +12,7 @@
   behind the mock provider.
 - `build/<universe>/` holds `schemas/`, `providers/<name>/` and
   `bindings/<language>/`.
-- `just e2e`: Keycloak and mock-oauth2-server in containers, every token
+- `just e2e`: Keycloak, OpenIddict and mock-oauth2-server in containers, every token
   they issue held to the declaration.
 - Keycloak: the realm declares the `basic` scope, so a user's token has a
   `sub`, and a user profile, so a claim an audience reads survives as an

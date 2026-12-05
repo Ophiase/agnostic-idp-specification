@@ -46,3 +46,8 @@ name, port and issuer, then imports [provider.just](provider.just); a
 its tokens. What the declaration leaves out is made at run time: users
 named `<audience>-<role>` with every claim at its `example`, Keycloak's
 generated secrets read back, a key pair for `private_key_jwt`.
+
+OpenIddict is a library, so [its host](providers/openiddict/host) is part
+of the test: it imports the seed, signs a user in by `login_hint`, and
+authenticates every confidential client by one secret, `private_key_jwt`
+included.

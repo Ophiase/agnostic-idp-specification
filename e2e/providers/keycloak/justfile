@@ -5,4 +5,4 @@ export KC_BOOTSTRAP_ADMIN_PASSWORD := "admin"
 export LOANS_API_ISSUER := "http://localhost:" + E2E_PORT + "/realms/library"
 export LOANS_API_JWKS_URL := "http://keycloak:8080/realms/library/protocol/openid-connect/certs"
 
-import "../provider.just"
+import "../../provider.just"

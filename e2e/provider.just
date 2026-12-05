@@ -10,7 +10,7 @@ export E2E_IDENTITY := root / "examples/library/identity"
 up:
     just --justfile {{ root }}/justfile build >/dev/null
     just --justfile {{ root }}/justfile service-binding >/dev/null
-    docker compose -f compose.yaml -f ../service/compose.yaml up --detach --build --quiet-build
+    docker compose -f compose.yaml -f ../../service/compose.yaml up --detach --build --quiet-build
 
 [doc("Hold every token the running provider issues to the declaration, then to the service")]
 test:
@@ -18,7 +18,7 @@ test:
 
 [doc("Stop the provider and the service, and drop their data")]
 down:
-    docker compose -f compose.yaml -f ../service/compose.yaml down --volumes --timeout 1
+    docker compose -f compose.yaml -f ../../service/compose.yaml down --volumes --timeout 1
 
 [doc("Start, test, stop")]
 [script("bash")]

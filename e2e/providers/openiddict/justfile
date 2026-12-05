@@ -1,0 +1,7 @@
+export E2E_PROVIDER := "openiddict"
+export E2E_PORT := "8380"
+export OPENIDDICT_CLIENT_SECRET := "e2e"
+export LOANS_API_ISSUER := "http://localhost:" + E2E_PORT + "/"
+export LOANS_API_JWKS_URL := "http://openiddict:8080/.well-known/jwks"
+
+import "../../provider.just"

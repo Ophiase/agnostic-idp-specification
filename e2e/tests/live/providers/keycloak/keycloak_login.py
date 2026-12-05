@@ -1,8 +1,5 @@
-import base64
-import hashlib
 import html
 import re
-import secrets
 from urllib.parse import parse_qs, urlsplit
 
 import httpx2
@@ -10,6 +7,7 @@ import httpx2
 from agnids.model import Client
 from agnids.model.names import AudienceName
 from live.dev_user import DevUser
+from live.providers.pkce import Pkce
 
 LOGIN_FORM = re.compile(r'id="kc-form-login"[^>]*action="([^"]+)"')
 
@@ -20,7 +18,7 @@ class KeycloakLogin:
     def __init__(self, oidc: str, client: Client) -> None:
         self._oidc = oidc
         self._client = client
-        self._verifier = secrets.token_urlsafe(48)
+        self._pkce = Pkce.generated()
 
     def token(self, user: DevUser, audience: AudienceName) -> str:
         exchange = httpx2.post(
@@ -30,7 +28,7 @@ class KeycloakLogin:
                 "client_id": self._client.client_id,
                 "code": self._code(user, audience),
                 "redirect_uri": self._callback,
-                "code_verifier": self._verifier,
+                "code_verifier": self._pkce.verifier,
             },
         )
         return exchange.raise_for_status().json()["access_token"]
@@ -56,8 +54,7 @@ class KeycloakLogin:
                 "response_type": "code",
                 "redirect_uri": self._callback,
                 "scope": f"openid {audience}",
-                "code_challenge": self._challenge,
-                "code_challenge_method": "S256",
+                **self._pkce.challenge_parameters,
             },
         ).raise_for_status()
 
@@ -70,8 +67,3 @@ class KeycloakLogin:
     @property
     def _callback(self) -> str:
         return self._client.redirect_uris[0]
-
-    @property
-    def _challenge(self) -> str:
-        digest = hashlib.sha256(self._verifier.encode()).digest()
-        return base64.urlsafe_b64encode(digest).rstrip(b"=").decode()

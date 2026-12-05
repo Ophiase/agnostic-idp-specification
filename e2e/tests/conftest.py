@@ -3,13 +3,14 @@ from functools import cache
 
 import pytest
 from audience_schema import AudienceSchema
-from live import E2ESettings, IssuedToken, KeycloakLive, LiveProvider, MockOAuth2Live
+from live import E2ESettings, IssuedToken, LiveProvider
+from live.providers import KeycloakLive, MockOAuth2Live, OpenIddictLive
 
 from agnids.model.names import AudienceName
 from agnids.reading import DeclarationReader
 
 PROVIDERS: Mapping[str, type[LiveProvider]] = {
-    provider.name: provider for provider in (KeycloakLive, MockOAuth2Live)
+    provider.name: provider for provider in (KeycloakLive, MockOAuth2Live, OpenIddictLive)
 }
 
 

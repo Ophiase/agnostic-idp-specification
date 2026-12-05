@@ -8,4 +8,4 @@ services:
     environment:
       JSON_CONFIG_PATH: /config/config.json
     volumes:
-      - ../../build/library/providers/mock-oauth2/config.json:/config/config.json:ro
+      - ../../../build/library/providers/mock-oauth2/config.json:/config/config.json:ro

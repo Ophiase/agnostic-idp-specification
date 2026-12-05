@@ -30,7 +30,7 @@ class LiveProvider(ABC):
 
     def wait_until_ready(self, timeout_seconds: float = 120) -> None:
         first = self.declaration.audiences[0].name
-        discovery = f"{self.issuer(first)}/.well-known/openid-configuration"
+        discovery = f"{self.issuer(first).rstrip('/')}/.well-known/openid-configuration"
         deadline = time.monotonic() + timeout_seconds
         while not self._answers(discovery):
             if time.monotonic() > deadline:

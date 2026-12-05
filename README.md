@@ -93,8 +93,8 @@ The identity providers a declaration configures, by adoption:
 
 | Identity provider | Adoption | Priority | Supported |
 | --- | --- | --- | --- |
-| [Keycloak](providers/keycloak/README.md) | very high, open source | | ✅ |
-| [OpenIddict](specification/profiles/openiddict.yaml) | .NET hosts | | 🟡 |
+| [Keycloak](providers/keycloak/README.md) | very high, open source | | ✅ ⭐ |
+| [OpenIddict](e2e/providers/openiddict/host) | .NET hosts | | ✅ |
 | mock-oauth2-server | tests | | ✅ |
 | [Microsoft Entra ID](providers/entra-id/README.md) | very high, enterprise | 1 | 🟠 |
 | [Auth0](providers/auth0/README.md) | very high, SaaS | 1 | 🟠 |
@@ -107,6 +107,8 @@ The identity providers a declaration configures, by adoption:
 | Ory Hydra | cloud-native | 4 | ❌ |
 | Spring Authorization Server | JVM hosts | 4 | ❌ |
 
+- ⭐ **used by the maintainers**: run every day, beyond what the tests
+  catch.
 - ✅ **tested live**: [`just e2e`](e2e/README.md) holds its tokens to the
   declaration.
 - 🟡 **rendered**: the setup's shape is checked, its tokens are not.
@@ -120,7 +122,7 @@ services that check tokens themselves:
 
 | Language | Adoption for services checking tokens | Priority | Supported |
 | --- | --- | --- | --- |
-| [Python](bindings/python/README.md) | very high, FastAPI and Django | | ✅ |
+| [Python](bindings/python/README.md) | very high, FastAPI and Django | | ✅ ⭐ |
 | [TypeScript](bindings/typescript/README.md) | very high, Node and NestJS | | ✅ |
 | [C#](bindings/csharp/README.md) | very high, ASP.NET Core | | ✅ |
 | [Rust](bindings/rust/README.md) | growing, niche | | ✅ |
@@ -129,7 +131,7 @@ services that check tokens themselves:
 | PHP | high on the web, sessions more often than tokens | 3 | ❌ |
 | Ruby | medium, sessions more often than tokens | 4 | ❌ |
 
-✅ type-checked or compiled by `just bindings`.
+✅ type-checked or compiled by `just bindings`; ⭐ used by the maintainers.
 
 ## The declaration
 

@@ -42,7 +42,10 @@ another implementation is conformant if it renders the same meaning.
   machine client sends it in the body (`client_secret_post`) against the mock.
 - OpenIddict: the seed holds the descriptors the application and scope
   managers take; the roles are the host's to issue, which is why OpenIddict
-  also has a [profile](./profiles/openiddict.yaml).
+  also has a [profile](./profiles/openiddict.yaml). The
+  [reference host](../e2e/providers/openiddict/host) issues the standard
+  token: `roles` always a list, a confidential client authenticated by a
+  secret it is given.
 
 Entra ID, Auth0 and Cognito have experimental connectors, rendered as
 Terraform; their pages in [providers/](../providers) list where their

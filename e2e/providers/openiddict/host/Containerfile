@@ -1,0 +1,12 @@
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /host
+COPY Host.csproj ./
+RUN dotnet restore
+COPY *.cs ./
+RUN dotnet publish --no-restore --configuration Release --output /published
+
+FROM mcr.microsoft.com/dotnet/aspnet:9.0
+WORKDIR /host
+COPY --from=build /published ./
+USER app
+ENTRYPOINT ["dotnet", "Host.dll"]
