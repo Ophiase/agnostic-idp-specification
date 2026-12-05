@@ -21,4 +21,4 @@ class LoansApp:
     def from_environment(cls) -> FastAPI:
         keys = jwt.PyJWKClient(os.environ["LOANS_API_JWKS_URL"])
         verifier = TokenVerifier(os.environ["LOANS_API_ISSUER"], keys)
-        return cls.build(verifier, LoanBook([]))
+        return cls.build(verifier, LoanBook.sample())

@@ -1,0 +1,49 @@
+idp := "http://localhost:8080"
+service := "http://localhost:8000"
+
+default:
+    @just --list
+
+[doc("Render the provider's config and the binding, then start both containers")]
+[script("bash")]
+up:
+    set -euo pipefail
+    just --justfile ../identity/justfile build >/dev/null
+    just --justfile ../service/justfile binding >/dev/null
+    docker compose up --detach --build --quiet-build
+    until curl -sf {{ service }}/openapi.json >/dev/null; do sleep 1; done
+
+[doc("Stop the containers")]
+down:
+    docker compose down --timeout 1
+
+[doc("Call each route as each client, against the running containers")]
+[script("bash")]
+scenarios:
+    set -euo pipefail
+    failures=0
+    call() {
+        local client=$1 audience=$2 method=$3 path=$4 expected=$5 token status verdict
+        token=$(curl -sf -d grant_type=client_credentials -d client_id="$client" \
+            -d client_secret=demo "{{ idp }}/$audience/token" | tr -d '\n ' \
+            | sed -E 's/.*"access_token":"([^"]+)".*/\1/')
+        status=$(curl -s -o /dev/null -w '%{http_code}' -X "$method" \
+            -H "Authorization: Bearer $token" "{{ service }}$path")
+        verdict=ok
+        [[ $status == "$expected" ]] || { verdict="expected $expected"; failures=$((failures + 1)); }
+        printf '%-17s %-12s %-5s %-16s %s %s\n' "$client" "$audience" "$method" "$path" "$status" "$verdict"
+    }
+    printf '%-17s %-12s %-5s %-16s %s\n' client token method route status
+    call library-web loans-api GET /loans/mine 200
+    call library-web loans-api POST /loans/2/return 403
+    call library-web loans-api GET /loans/overdue 403
+    call overdue-notifier loans-api GET /loans/overdue 200
+    call overdue-notifier loans-api GET /loans/mine 403
+    call catalog-importer catalog-api GET /loans/mine 401
+    exit $failures
+
+[doc("Start everything, run the scenarios, stop everything")]
+[script("bash")]
+demo: up
+    trap 'just down >/dev/null 2>&1' EXIT
+    just scenarios

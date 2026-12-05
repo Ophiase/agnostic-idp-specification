@@ -41,8 +41,9 @@ another implementation is conformant if it renders the same meaning.
   managers take; the roles are the host's to issue, which is why OpenIddict
   also has a [profile](./profiles/openiddict.yaml).
 
-Planned: Zitadel, Authentik, Microsoft Entra ID, Auth0. A provider is added
-with its profile first, then its connector.
+The providers planned next, and their order, are in the
+[support table](../README.md#support). A provider is added with its profile
+first, then its connector.
 
 ## Bindings
 

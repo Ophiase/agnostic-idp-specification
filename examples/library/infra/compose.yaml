@@ -1,0 +1,23 @@
+name: library-identity
+
+services:
+  identity-provider:
+    image: ghcr.io/navikt/mock-oauth2-server:6.0.4
+    ports:
+      - "8080:8080"
+    environment:
+      JSON_CONFIG_PATH: /config/config.json
+    volumes:
+      - ../../../build/library/mock-oauth2/config.json:/config/config.json:ro
+
+  loans-api:
+    build:
+      context: ../service
+      dockerfile: Containerfile
+    ports:
+      - "8000:8000"
+    environment:
+      LOANS_API_ISSUER: http://localhost:8080/loans-api
+      LOANS_API_JWKS_URL: http://identity-provider:8080/loans-api/jwks
+    depends_on:
+      - identity-provider

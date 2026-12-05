@@ -8,7 +8,7 @@ from agnids.reading import DeclarationReader
 from agnids.targets.providers import MockOAuth2, TokenSchema
 
 EXAMPLES = Path(__file__).parents[2] / "examples"
-ISSUED_BY_THE_MOCK = {"iss": "urn:mock", "sub": "someone", "exp": 2, "iat": 1, "jti": "token"}
+ISSUED_BY_THE_MOCK = {"iss": "urn:mock", "exp": 2, "iat": 1, "jti": "token"}
 
 
 @pytest.mark.parametrize(
@@ -24,5 +24,5 @@ def test_every_mock_token_conforms_to_its_audience_schema(folder: Path) -> None:
     for issuer in json.loads(config.content)["tokenCallbacks"]:
         validator = Draft202012Validator(schemas[issuer["issuerId"]])
         for mapping in issuer["requestMappings"]:
-            claims = {"client_id": "any", **ISSUED_BY_THE_MOCK, **mapping["claims"]}
+            claims = {**ISSUED_BY_THE_MOCK, **mapping["claims"]}
             assert not list(validator.iter_errors(claims)), mapping["match"]

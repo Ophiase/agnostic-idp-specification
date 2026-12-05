@@ -22,3 +22,5 @@ obj/
 .claude/settings.local.json
 .DS_Store
 *.swp
+
+.vscode/

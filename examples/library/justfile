@@ -1,4 +1,5 @@
 mod identity
+mod infra
 mod service
 
 default:
@@ -15,3 +16,6 @@ test: service::test
 
 [doc("Serve the service on port 8000")]
 run: service::run
+
+[doc("Run the service against the mock provider and check each client's access")]
+demo: infra::demo

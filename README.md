@@ -89,21 +89,29 @@ is a service importing its binding. The pale node is planned.
 
 ## Support
 
-The identity providers a declaration configures, in order of priority:
+The identity providers a declaration configures. A team starts on any of
+them and moves to the one its company runs, so the priority follows
+adoption:
 
-| Identity provider | Supported |
-| --- | --- |
-| [Keycloak](providers/keycloak/README.md) | ✅ |
-| [OpenIddict](specification/profiles/openiddict.yaml) | ✅ |
-| mock-oauth2-server | ✅ |
-| Zitadel | ❌ |
-| Authentik | ❌ |
-| Ory Hydra | ❌ |
-| Microsoft Entra ID | ❌ |
-| Auth0 and Okta | ❌ |
-| Duende IdentityServer | ❌ |
-| Spring Authorization Server | ❌ |
-| Amazon Cognito | ❌ |
+| Identity provider | Adoption | Priority | Supported |
+| --- | --- | --- | --- |
+| [Keycloak](providers/keycloak/README.md) | very high, open source | | ✅ |
+| [OpenIddict](specification/profiles/openiddict.yaml) | .NET hosts | | ✅ |
+| mock-oauth2-server | tests | | ✅ |
+| Microsoft Entra ID | very high, enterprise | 1 | ❌ |
+| Okta and Auth0 | very high, enterprise and SaaS | 1 | ❌ |
+| Amazon Cognito | high, AWS | 2 | ❌ |
+| Google Identity Platform | high, Google Cloud and Firebase | 2 | ❌ |
+| Zitadel | growing, open source | 3 | ❌ |
+| Authentik | growing, self-hosted | 3 | ❌ |
+| Duende IdentityServer | .NET hosts | 4 | ❌ |
+| Ory Hydra | cloud-native | 4 | ❌ |
+| Spring Authorization Server | JVM hosts | 4 | ❌ |
+
+Adoption is an estimate of market presence, not a measure, and a priority
+is a tier: providers of one tier come in no set order. The cloud
+providers cannot run in a container: their conformance test needs an
+account, which CI holds as a secret.
 
 The bindings a service imports, the same whatever the provider:
 
@@ -185,6 +193,7 @@ uv run agnids build path/to/identity --target keycloak --target python
 | [specification/](specification/README.md) | the standard: pages, [schemas](specification/schemas), [profiles](specification/profiles) |
 | [examples/library/](examples/library/identity) | a neutral universe: a catalog, loans, three clients |
 | [examples/library/service/](examples/library/service/README.md) | the loans API in FastAPI: a check that the binding is usable in practice |
+| [examples/library/infra/](examples/library/infra/README.md) | the service in a container behind a mock provider, and `just demo` |
 | [generator/](generator/README.md) | the reference generator, Python |
 | [bindings/](bindings/README.md) | what each language gets, and how a service uses it |
 | [providers/](providers/keycloak/README.md) | how a rendered setup is applied to each provider |

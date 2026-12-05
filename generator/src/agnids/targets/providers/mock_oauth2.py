@@ -7,6 +7,7 @@ from agnids.targets.rendered_file import RenderedFile
 from agnids.targets.target import Target
 
 TOKEN_EXPIRY_SECONDS = 3600
+ANY_CLIENT = "${clientId}"
 
 
 @dataclass(frozen=True, slots=True)
@@ -45,6 +46,8 @@ class MockOAuth2(Target):
                     "requestParam": "client_id",
                     "match": "*",
                     "claims": {
+                        "sub": f"user-of-{ANY_CLIENT}",
+                        "client_id": ANY_CLIENT,
                         "aud": [audience.name],
                         "roles": [audience.default_role] if audience.default_role else [],
                         **examples,
@@ -64,8 +67,8 @@ class MockOAuth2(Target):
             ),
             **examples,
         }
-        if client.acts_for_itself and not client.acts_for_users:
-            claims["sub"] = client.client_id
+        machine = client.acts_for_itself and not client.acts_for_users
+        claims["sub"] = client.client_id if machine else f"user-of-{client.client_id}"
         return {"requestParam": "client_id", "match": client.client_id, "claims": claims}
 
     @staticmethod
