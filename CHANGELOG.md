@@ -8,6 +8,7 @@
 - The reference generator: token schemas, Keycloak, mock-oauth2-server and
   OpenIddict; Python, TypeScript, C# and Rust bindings.
 - Experimental Terraform for Microsoft Entra ID, Auth0 and Amazon Cognito.
+- Java and Go bindings, written quickly: rendered and compiled only.
 - An example universe, a public library network, with a FastAPI service run
   behind the mock provider.
 - `build/<universe>/` holds `schemas/`, `providers/<name>/` and

@@ -10,6 +10,10 @@ every language ([connectors](../specification/connectors.md#bindings)).
 | [TypeScript](./typescript/README.md) | `typescript` | `<universe>-identity.ts` | nothing |
 | [C#](./csharp/README.md) | `csharp` | `<Universe>Identity.cs` | the BCL |
 | [Rust](./rust/README.md) | `rust` | `<universe>_identity.rs` | nothing, `serde` optional |
+| Java 🟣 | `java` | `<Universe>Identity.java` | the JDK, 21 |
+| Go 🟣 | `go` | `<universe>_identity.go` | nothing |
+
+🟣 written quickly: rendered and compiled, never used by a service.
 
 - A binding checks nothing cryptographic: the signature, `exp` and `iss` stay
   with the JWT library the service already trusts.

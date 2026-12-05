@@ -35,6 +35,10 @@ bindings: build
     uv run ruff format --check --no-respect-gitignore {{ rendered }}/bindings/python
     uv run ty check {{ rendered }}/bindings/python
     if command -v rustc >/dev/null; then rustc --edition 2021 --crate-type lib {{ rendered }}/bindings/rust/library_identity.rs -o "$out/lib.rlib"; fi
+    if command -v go >/dev/null; then
+        cp {{ rendered }}/bindings/go/library_identity.go "$out/" && (cd "$out" && go mod init probe 2>/dev/null && go vet ./... && test -z "$(gofmt -l .)")
+    fi
+    if command -v javac >/dev/null; then javac -Xlint:all -Werror -d "$out" {{ rendered }}/bindings/java/LibraryIdentity.java; fi
     if command -v node >/dev/null; then node --experimental-strip-types --no-warnings --check {{ rendered }}/bindings/typescript/library-identity.ts; fi
     if command -v dotnet >/dev/null; then
         dotnet new classlib -o "$out/probe" >/dev/null && rm "$out/probe/Class1.cs"

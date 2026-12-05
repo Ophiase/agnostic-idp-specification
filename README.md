@@ -126,12 +126,15 @@ services that check tokens themselves:
 | [TypeScript](bindings/typescript/README.md) | very high, Node and NestJS | | ✅ |
 | [C#](bindings/csharp/README.md) | very high, ASP.NET Core | | ✅ |
 | [Rust](bindings/rust/README.md) | growing, niche | | ✅ |
-| Java and Kotlin | very high, Spring Security | 1 | ❌ |
-| Go | high, microservices and gateways | 2 | ❌ |
+| Java and Kotlin | very high, Spring Security | 1 | 🟣 |
+| Go | high, microservices and gateways | 2 | 🟣 |
 | PHP | high on the web, sessions more often than tokens | 3 | ❌ |
 | Ruby | medium, sessions more often than tokens | 4 | ❌ |
 
-✅ type-checked or compiled by `just bindings`; ⭐ used by the maintainers.
+- ✅ type-checked or compiled by `just bindings`, documented.
+- 🟣 **written quickly**: rendered and compiled, never used by a service;
+  not a focus.
+- ⭐ used by the maintainers.
 
 ## The declaration
 

@@ -1,5 +1,12 @@
 from agnids.targets import Target
-from agnids.targets.bindings import CSharpBinding, PythonBinding, RustBinding, TypeScriptBinding
+from agnids.targets.bindings import (
+    CSharpBinding,
+    GoBinding,
+    JavaBinding,
+    PythonBinding,
+    RustBinding,
+    TypeScriptBinding,
+)
 from agnids.targets.providers import (
     Auth0Tenant,
     CognitoUserPool,
@@ -28,6 +35,8 @@ class Catalog:
             TypeScriptBinding(),
             CSharpBinding(),
             RustBinding(),
+            JavaBinding(),
+            GoBinding(),
         )
 
     @classmethod

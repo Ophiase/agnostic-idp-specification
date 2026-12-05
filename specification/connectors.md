@@ -71,4 +71,6 @@ Every binding exposes, per audience, under the language's own names:
   roles (`offline_access`, `default-roles-*`) fall away without a profile.
 - The expansion table is computed by the generator: no binding walks a graph
   at runtime.
+- Java (`LibraryIdentity.LoansApi.Role`) and Go (`LoansApiRole`,
+  `ExpandLoansApi`) follow the same shape, written quickly.
 - What each language does with them is in [bindings/](../bindings/README.md).
