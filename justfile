@@ -1,6 +1,10 @@
 mod agent
 
+[doc("Run every provider in a container and hold its tokens to the declaration; needs Docker")]
+mod e2e
+
 example := "examples/library/identity"
+rendered := "build/library"
 
 default:
     @just --list --list-submodules
@@ -27,14 +31,14 @@ bindings: build
     set -euo pipefail
     out=$(mktemp -d)
     trap 'rm -rf "$out"' EXIT
-    uv run ruff check --no-respect-gitignore build/library/python
-    uv run ruff format --check --no-respect-gitignore build/library/python
-    uv run ty check build/library/python
-    if command -v rustc >/dev/null; then rustc --edition 2021 --crate-type lib build/library/rust/library_identity.rs -o "$out/lib.rlib"; fi
-    if command -v node >/dev/null; then node --experimental-strip-types --no-warnings --check build/library/typescript/library-identity.ts; fi
+    uv run ruff check --no-respect-gitignore {{ rendered }}/bindings/python
+    uv run ruff format --check --no-respect-gitignore {{ rendered }}/bindings/python
+    uv run ty check {{ rendered }}/bindings/python
+    if command -v rustc >/dev/null; then rustc --edition 2021 --crate-type lib {{ rendered }}/bindings/rust/library_identity.rs -o "$out/lib.rlib"; fi
+    if command -v node >/dev/null; then node --experimental-strip-types --no-warnings --check {{ rendered }}/bindings/typescript/library-identity.ts; fi
     if command -v dotnet >/dev/null; then
         dotnet new classlib -o "$out/probe" >/dev/null && rm "$out/probe/Class1.cs"
-        cp build/library/csharp/LibraryIdentity.cs "$out/probe/"
+        cp {{ rendered }}/bindings/csharp/LibraryIdentity.cs "$out/probe/"
         dotnet build "$out/probe" -nologo -v q
     fi
 
@@ -49,8 +53,8 @@ service-binding:
 terraform: build
     set -euo pipefail
     for provider in entra-id auth0 cognito; do
-        terraform -chdir="build/library/$provider" init -backend=false -input=false >/dev/null
-        terraform -chdir="build/library/$provider" validate
+        terraform -chdir="{{ rendered }}/providers/$provider" init -backend=false -input=false >/dev/null
+        terraform -chdir="{{ rendered }}/providers/$provider" validate
     done
 
 [group("dev")]
@@ -58,14 +62,14 @@ terraform: build
 precommit: service-binding
     uv run ruff check . --fix
     uv run ruff format .
-    uv run ty check generator examples/library/service
+    uv run ty check generator examples/library/service e2e
 
 [group("dev")]
 [doc("Report style and typing defects without changing the code")]
 lint: service-binding
     uv run ruff check .
     uv run ruff format --check .
-    uv run ty check generator examples/library/service
+    uv run ty check generator examples/library/service e2e
 
 [group("dev")]
 [doc("Run the generator's tests")]

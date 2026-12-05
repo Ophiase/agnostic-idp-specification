@@ -3,9 +3,9 @@ from dataclasses import dataclass
 from typing import ClassVar
 
 from agnids.model import Audience, ClaimType, Declaration
+from agnids.targets.bindings.binding import Binding
 from agnids.targets.identifier import Identifier
 from agnids.targets.rendered_file import RenderedFile
-from agnids.targets.target import Target
 
 TYPES = {
     ClaimType.STRING: "string",
@@ -25,7 +25,7 @@ STANDARD_CLAIMS = (
 
 
 @dataclass(frozen=True, slots=True)
-class TypeScriptBinding(Target):
+class TypeScriptBinding(Binding):
     name: ClassVar[str] = "typescript"
     summary: ClassVar[str] = (
         "A TypeScript module: a union of roles, their expansion, the token as an interface"
@@ -37,7 +37,7 @@ class TypeScriptBinding(Target):
             for audience in declaration.audiences
             for line in self._audience(audience, declaration)
         )
-        return (RenderedFile.lines(f"typescript/{declaration.name}-identity.ts", lines[1:]),)
+        return (RenderedFile.lines(f"{declaration.name}-identity.ts", lines[1:]),)
 
     @staticmethod
     def _audience(audience: Audience, declaration: Declaration) -> Iterator[str]:

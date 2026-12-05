@@ -7,7 +7,7 @@ default:
 [doc("Render the binding from the declaration into the package")]
 binding:
     uv run agnids build ../identity --target python --out ../../../build
-    cp ../../../build/library/python/library_identity.py src/loans_service/
+    cp ../../../build/library/bindings/python/library_identity.py src/loans_service/
 
 [doc("Fix and format with ruff, then type-check with ty, warnings as errors")]
 precommit: binding

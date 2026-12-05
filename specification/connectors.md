@@ -24,7 +24,7 @@ another implementation is conformant if it renders the same meaning.
 | role | client role of the audience | `roles` of a mapping | issued by the host from `ClientRoles` |
 | `includes` | composite role | expanded by the service | expanded by the service |
 | `default_role` | realm default role | mapping for any client | `DefaultUserRoles` |
-| claim | user-attribute mapper | the declared `example` | issued by the host |
+| claim | admin-only user-profile attribute + user-attribute mapper | the declared `example` | issued by the host |
 | `aud` | audience mapper | mapping claim | resource of the scope |
 | `roles` | client-role mapper, claim `roles` | mapping claim | `role` claim, see the profile |
 | client, user-facing | standard flow, PKCE S256 | interactive login | `ft:pkce`, `ept:authorization` |
@@ -34,7 +34,10 @@ another implementation is conformant if it renders the same meaning.
 - Keycloak: one realm per universe, applied as
   [its page](../providers/keycloak/README.md) describes; every client keeps
   only the `basic` default scope, so its tokens carry no `realm_access` or
-  `resource_access`.
+  `resource_access`. The realm declares `basic` itself, with the
+  `oidc-sub-mapper` of Keycloak 25: a realm import that lists its client
+  scopes gets none of the built-in ones, and without it a user's token has
+  no `sub`.
 - mock-oauth2-server: mappings match on the `client_id` form parameter, so a
   machine client sends it in the body (`client_secret_post`) against the mock.
 - OpenIddict: the seed holds the descriptors the application and scope

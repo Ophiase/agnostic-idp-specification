@@ -3,13 +3,13 @@ from typing import ClassVar
 
 from agnids.json_value import JsonValue
 from agnids.model import Audience, Client, Declaration
+from agnids.targets.providers.provider import Provider
 from agnids.targets.providers.terraform.terraform_config import TerraformConfig
 from agnids.targets.rendered_file import RenderedFile
-from agnids.targets.target import Target
 
 
 @dataclass(frozen=True, slots=True)
-class CognitoUserPool(Target):
+class CognitoUserPool(Provider):
     """Amazon Cognito through Terraform: a resource server per audience, its roles as scopes."""
 
     name: ClassVar[str] = "cognito"
@@ -34,7 +34,7 @@ class CognitoUserPool(Target):
         servers = [self._api(config, pool, audience) for audience in declaration.audiences]
         for client in declaration.clients:
             self._client(config, pool, servers, client)
-        return (RenderedFile.json("cognito/main.tf.json", config.document()),)
+        return (RenderedFile.json("main.tf.json", config.document()),)
 
     @staticmethod
     def _api(config: TerraformConfig, pool: str, audience: Audience) -> str:

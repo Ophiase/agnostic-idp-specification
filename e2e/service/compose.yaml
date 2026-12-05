@@ -1,0 +1,10 @@
+services:
+  loans-api:
+    build:
+      context: ../../examples/library/service
+      dockerfile: Containerfile
+    ports:
+      - "${E2E_SERVICE_PORT}:8000"
+    environment:
+      LOANS_API_ISSUER: ${LOANS_API_ISSUER}
+      LOANS_API_JWKS_URL: ${LOANS_API_JWKS_URL}

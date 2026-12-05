@@ -3,9 +3,9 @@ from typing import ClassVar
 
 from agnids.json_value import JsonValue
 from agnids.model import Audience, AuthMethod, Client, Declaration, GrantType
+from agnids.targets.providers.provider import Provider
 from agnids.targets.providers.terraform.terraform_config import TerraformConfig
 from agnids.targets.rendered_file import RenderedFile
-from agnids.targets.target import Target
 
 GRANT_TYPES = {
     GrantType.AUTHORIZATION_CODE: "authorization_code",
@@ -21,7 +21,7 @@ AUTHENTICATION_METHODS = {
 
 
 @dataclass(frozen=True, slots=True)
-class Auth0Tenant(Target):
+class Auth0Tenant(Provider):
     """Auth0 through Terraform: an API per audience, its roles as permissions of Auth0 roles."""
 
     name: ClassVar[str] = "auth0"
@@ -34,7 +34,7 @@ class Auth0Tenant(Target):
             self._api(config, audience)
         for client in declaration.clients:
             self._client(config, client)
-        return (RenderedFile.json("auth0/main.tf.json", config.document()),)
+        return (RenderedFile.json("main.tf.json", config.document()),)
 
     def _api(self, config: TerraformConfig, audience: Audience) -> None:
         api = config.resource(

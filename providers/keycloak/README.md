@@ -5,7 +5,7 @@
 > overwrite or delete, is still open: these questions need to be settled with
 > the engineers who run Keycloak in production.
 
-`agnids build <identity> --target keycloak` writes `keycloak/realm.json`:
+`agnids build <identity> --target keycloak` writes `providers/keycloak/realm.json`:
 **one realm**, named after `name` in `universe.yaml`. No other realm, `master`
 included, is ever in it.
 
@@ -55,4 +55,8 @@ applies the new `realm.json`.
 - Whether a realm may be shared by several universes, or belongs to one.
 
 The behaviour above is that of Keycloak 25 and keycloak-config-cli with its
-remote state on; the live conformance test is what will hold it.
+remote state on. Against Keycloak 26.4, a partial import was seen to leave a
+deleted client scope deleted; the rest is still to be checked live.
+
+What the realm issues once imported is held by the
+[end-to-end test](../../e2e/README.md): `just e2e keycloak run`.

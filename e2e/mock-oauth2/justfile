@@ -1,0 +1,6 @@
+export E2E_PROVIDER := "mock-oauth2"
+export E2E_PORT := "8280"
+export LOANS_API_ISSUER := "http://localhost:" + E2E_PORT + "/loans-api"
+export LOANS_API_JWKS_URL := "http://mock-oauth2:8080/loans-api/jwks"
+
+import "../provider.just"

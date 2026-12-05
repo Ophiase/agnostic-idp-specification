@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+from pathlib import PurePosixPath
 from typing import ClassVar
 
 from agnids.json_value import JsonObject, JsonValue
@@ -24,10 +25,14 @@ class TokenSchema(Target):
     summary: ClassVar[str] = "One JSON Schema per audience: the token a conformant provider issues"
     schemas: JsonSchemas = field(default_factory=JsonSchemas.bundled)
 
+    @property
+    def folder(self) -> PurePosixPath:
+        return PurePosixPath("schemas")
+
     def render(self, declaration: Declaration) -> tuple[RenderedFile, ...]:
         return tuple(
             RenderedFile.json(
-                f"schema/{audience.name}.access-token.schema.json",
+                f"{audience.name}.access-token.schema.json",
                 self._narrowed(audience, declaration),
             )
             for audience in declaration.audiences

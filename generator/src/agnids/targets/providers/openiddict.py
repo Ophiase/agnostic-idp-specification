@@ -3,8 +3,8 @@ from typing import ClassVar
 
 from agnids.json_value import JsonObject
 from agnids.model import Audience, Client, Declaration, GrantType
+from agnids.targets.providers.provider import Provider
 from agnids.targets.rendered_file import RenderedFile
-from agnids.targets.target import Target
 
 ENDPOINTS = {
     GrantType.AUTHORIZATION_CODE: ("ept:authorization", "ept:end_session", "rst:code"),
@@ -13,7 +13,7 @@ ENDPOINTS = {
 
 
 @dataclass(frozen=True, slots=True)
-class OpenIddictSeed(Target):
+class OpenIddictSeed(Provider):
     """Descriptors for OpenIddict's application and scope managers, and the roles to issue."""
 
     name: ClassVar[str] = "openiddict"
@@ -22,7 +22,7 @@ class OpenIddictSeed(Target):
     def render(self, declaration: Declaration) -> tuple[RenderedFile, ...]:
         return (
             RenderedFile.json(
-                "openiddict/seed.json",
+                "seed.json",
                 {
                     "Scopes": [self._scope(audience) for audience in declaration.audiences],
                     "Applications": [self._application(client) for client in declaration.clients],

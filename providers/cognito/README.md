@@ -5,9 +5,10 @@
 > `terraform validate` against the `aws` provider, but it has never been
 > applied to an account, and no token it yields has been checked.
 
-`agnids build <identity> --target cognito` writes `cognito/main.tf.json`, for
-the `hashicorp/aws` provider 6.x. It asks one variable,
-`cognito_domain_prefix`; the region comes from the AWS environment.
+`agnids build <identity> --target cognito` writes
+`providers/cognito/main.tf.json`, for the `hashicorp/aws` provider 6.x. It
+asks one variable, `cognito_domain_prefix`; the region comes from the AWS
+environment.
 
 | Declaration | Rendered |
 | --- | --- |

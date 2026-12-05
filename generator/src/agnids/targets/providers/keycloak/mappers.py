@@ -23,6 +23,15 @@ class KeycloakMappers:
         }
 
     @staticmethod
+    def subject() -> JsonObject:
+        return {
+            "name": "sub",
+            "protocol": OIDC,
+            "protocolMapper": "oidc-sub-mapper",
+            "config": {"access.token.claim": "true", "introspection.token.claim": "true"},
+        }
+
+    @staticmethod
     def roles(audience: str) -> JsonObject:
         return {
             "name": "roles",

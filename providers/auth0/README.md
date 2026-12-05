@@ -5,8 +5,8 @@
 > `terraform validate` against the `auth0` provider, but it has never been
 > applied to a tenant, and no token it yields has been checked.
 
-`agnids build <identity> --target auth0` writes `auth0/main.tf.json`, for the
-`auth0/auth0` provider 1.x.
+`agnids build <identity> --target auth0` writes
+`providers/auth0/main.tf.json`, for the `auth0/auth0` provider 1.x.
 
 | Declaration | Rendered |
 | --- | --- |

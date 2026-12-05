@@ -5,7 +5,7 @@
 > `terraform validate` against the `azuread` provider, but it has never been
 > applied to a tenant, and no token it yields has been checked.
 
-`agnids build <identity> --target entra-id` writes `entra-id/main.tf.json`,
+`agnids build <identity> --target entra-id` writes `providers/entra-id/main.tf.json`,
 for the `hashicorp/azuread` provider 3.x.
 
 | Declaration | Rendered |

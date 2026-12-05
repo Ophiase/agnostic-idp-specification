@@ -39,5 +39,5 @@ def main() -> int:
         return 0
     for target in Catalog.select(tuple(arguments.target)):
         for rendered in target.render(declaration):
-            print(rendered.write(arguments.out / declaration.name))
+            print(rendered.write(arguments.out / declaration.name / target.folder))
     return 0

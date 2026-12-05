@@ -3,9 +3,9 @@ from dataclasses import dataclass
 from typing import ClassVar
 
 from agnids.model import Audience, ClaimType, Declaration
+from agnids.targets.bindings.binding import Binding
 from agnids.targets.identifier import Identifier
 from agnids.targets.rendered_file import RenderedFile
-from agnids.targets.target import Target
 
 TYPES = {
     ClaimType.STRING: "string",
@@ -16,7 +16,7 @@ TYPES = {
 
 
 @dataclass(frozen=True, slots=True)
-class CSharpBinding(Target):
+class CSharpBinding(Binding):
     name: ClassVar[str] = "csharp"
     summary: ClassVar[str] = (
         "A C# file: one static class per audience, its Role enum, Expand and Claims"
@@ -34,7 +34,7 @@ class CSharpBinding(Target):
                 for line in self._audience(audience, declaration)
             ),
         )
-        return (RenderedFile.lines(f"csharp/{universe}Identity.cs", lines),)
+        return (RenderedFile.lines(f"{universe}Identity.cs", lines),)
 
     @staticmethod
     def _audience(audience: Audience, declaration: Declaration) -> Iterator[str]:

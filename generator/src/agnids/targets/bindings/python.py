@@ -3,9 +3,9 @@ from dataclasses import dataclass
 from typing import ClassVar
 
 from agnids.model import Audience, ClaimType, Declaration
+from agnids.targets.bindings.binding import Binding
 from agnids.targets.identifier import Identifier
 from agnids.targets.rendered_file import RenderedFile
-from agnids.targets.target import Target
 
 HEADER = (
     "from collections.abc import Iterable, Mapping",
@@ -30,7 +30,7 @@ STANDARD_CLAIMS = (
 
 
 @dataclass(frozen=True, slots=True)
-class PythonBinding(Target):
+class PythonBinding(Binding):
     """Per audience: a StrEnum of roles that expands itself, and the token as a TypedDict."""
 
     name: ClassVar[str] = "python"
@@ -43,7 +43,7 @@ class PythonBinding(Target):
             for line in (*self._roles(audience), *self._token(audience, declaration))
         )
         after_imports = body[1:]
-        module = f"python/{Identifier(declaration.name).snake}_identity.py"
+        module = f"{Identifier(declaration.name).snake}_identity.py"
         return (RenderedFile.lines(module, (*HEADER, *after_imports)),)
 
     @staticmethod

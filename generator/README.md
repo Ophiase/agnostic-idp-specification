@@ -24,7 +24,7 @@ graph LR
         bindings["PythonBinding, TypeScriptBinding,<br/>CSharpBinding, RustBinding"]
         providers ~~~ bindings
     end
-    files[("build/&lt;target&gt;/")]
+    files[("build/&lt;universe&gt;/<br/>schemas/, providers/, bindings/")]
     reading -->|Declaration| model
     model -->|Target.render| targets
     targets -->|RenderedFile| files
@@ -37,8 +37,9 @@ graph LR
     style targets fill:none,stroke:#005662,stroke-dasharray:4 3
 ```
 
-- A target is a `Target` subclass with a name;
-  [catalog.py](src/agnids/targets/catalog.py) lists them.
+- A target is a `Provider` or a `Binding` with a name, written to
+  `providers/<name>/` or `bindings/<name>/`; `TokenSchema` writes
+  `schemas/`. [catalog.py](src/agnids/targets/catalog.py) lists them.
 - Typed end to end: every name is a `NewType` (`AudienceName`, `RoleName`,
   `ClientId`…), every closed value a `StrEnum`, every file read through a
   frozen pydantic document, every output a `JsonValue`.

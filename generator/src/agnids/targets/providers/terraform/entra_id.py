@@ -4,16 +4,16 @@ from uuid import NAMESPACE_URL, uuid5
 
 from agnids.json_value import JsonObject, JsonValue
 from agnids.model import Audience, Client, Declaration
+from agnids.targets.providers.provider import Provider
 from agnids.targets.providers.terraform.terraform_config import TerraformConfig
 from agnids.targets.rendered_file import RenderedFile
-from agnids.targets.target import Target
 
 USER_ACCESS = "access"
 APPLICATION_URI_SCHEME = "api://"  # hardcoded-url: Entra application ID scheme
 
 
 @dataclass(frozen=True, slots=True)
-class EntraId(Target):
+class EntraId(Provider):
     """Microsoft Entra ID through Terraform: an application per audience, its roles as app roles."""
 
     name: ClassVar[str] = "entra-id"
@@ -26,7 +26,7 @@ class EntraId(Target):
             self._api(config, declaration, audience)
         for client in declaration.clients:
             self._client(config, declaration, client)
-        return (RenderedFile.json("entra-id/main.tf.json", config.document()),)
+        return (RenderedFile.json("main.tf.json", config.document()),)
 
     @staticmethod
     def stable_id(declaration: Declaration, *path: str) -> str:

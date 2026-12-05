@@ -19,7 +19,7 @@ The test that makes a provider cattle:
 1. Render the provider's target from the declaration and apply it.
 2. For each client and each audience it may ask for, fetch a token.
 3. Normalize it with the provider's profile, validate it against
-   `schema/<aud>.access-token.schema.json`.
+   `schemas/<aud>.access-token.schema.json`.
 4. Check its `roles` against the client's grant, or the `default_role` for a
    user.
 

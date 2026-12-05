@@ -203,7 +203,7 @@ uv run agnids build path/to/identity --target keycloak --target python
 | [specification/](specification/README.md) | the standard: pages, [schemas](specification/schemas), [profiles](specification/profiles) |
 | [examples/library/](examples/library/identity) | a neutral universe: a catalog, loans, three clients |
 | [examples/library/service/](examples/library/service/README.md) | the loans API in FastAPI: a check that the binding is usable in practice |
-| [examples/library/infra/](examples/library/infra/README.md) | the service in a container behind a mock provider, and `just demo` |
+| [examples/library/infra/](examples/library/infra/README.md) | `just demo`: the service behind a provider, through [e2e/](e2e/README.md) |
 | [generator/](generator/README.md) | the reference generator, Python |
 | [bindings/](bindings/README.md) | what each language gets, and how a service uses it |
 | [providers/](providers) | per provider: what is rendered, how it is applied, how its token differs |

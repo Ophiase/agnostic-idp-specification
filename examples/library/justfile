@@ -17,5 +17,5 @@ test: service::test
 [doc("Serve the service on port 8000")]
 run: service::run
 
-[doc("Run the service against the mock provider and check each client's access")]
+[doc("Run the service behind mock-oauth2 and call each route with real tokens")]
 demo: infra::demo

@@ -3,9 +3,9 @@ from dataclasses import dataclass
 from typing import ClassVar
 
 from agnids.model import Audience, ClaimType, Declaration
+from agnids.targets.bindings.binding import Binding
 from agnids.targets.identifier import Identifier
 from agnids.targets.rendered_file import RenderedFile
-from agnids.targets.target import Target
 
 TYPES = {
     ClaimType.STRING: "String",
@@ -16,7 +16,7 @@ TYPES = {
 
 
 @dataclass(frozen=True, slots=True)
-class RustBinding(Target):
+class RustBinding(Binding):
     name: ClassVar[str] = "rust"
     summary: ClassVar[str] = (
         "A Rust module per audience: a Role enum, its expansion, a Claims struct"
@@ -29,7 +29,7 @@ class RustBinding(Target):
             for line in self._audience(audience, declaration)
         )
         module = Identifier(declaration.name).snake
-        return (RenderedFile.lines(f"rust/{module}_identity.rs", lines[1:]),)
+        return (RenderedFile.lines(f"{module}_identity.rs", lines[1:]),)
 
     @staticmethod
     def _audience(audience: Audience, declaration: Declaration) -> Iterator[str]:

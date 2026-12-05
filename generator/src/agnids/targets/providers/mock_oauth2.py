@@ -3,15 +3,15 @@ from typing import ClassVar
 
 from agnids.json_value import JsonObject, JsonValue
 from agnids.model import Audience, ClaimName, Client, Declaration
+from agnids.targets.providers.provider import Provider
 from agnids.targets.rendered_file import RenderedFile
-from agnids.targets.target import Target
 
 TOKEN_EXPIRY_SECONDS = 3600
 ANY_CLIENT = "${clientId}"
 
 
 @dataclass(frozen=True, slots=True)
-class MockOAuth2(Target):
+class MockOAuth2(Provider):
     """A mock-oauth2-server configuration: one issuer per audience, one mapping per client."""
 
     name: ClassVar[str] = "mock-oauth2"
@@ -20,7 +20,7 @@ class MockOAuth2(Target):
     def render(self, declaration: Declaration) -> tuple[RenderedFile, ...]:
         return (
             RenderedFile.json(
-                "mock-oauth2/config.json",
+                "config.json",
                 {
                     "interactiveLogin": True,
                     "tokenCallbacks": [

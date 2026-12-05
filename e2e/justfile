@@ -1,0 +1,5 @@
+mod keycloak
+mod mock-oauth2
+
+[doc("Run the end-to-end test of every provider, one after the other")]
+all: keycloak::run mock-oauth2::run
