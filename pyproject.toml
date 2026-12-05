@@ -1,0 +1,32 @@
+[project]
+name = "symbolon-workspace"
+version = "0.1.0"
+description = "Symbolon: declare what a universe of services needs from any identity provider."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.14"
+dependencies = ["symbolon"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+symbolon = { workspace = true }
+
+[tool.uv.workspace]
+members = ["generator"]
+
+[dependency-groups]
+dev = [
+  "pytest>=9",
+  "ruff>=0.14",
+  "ty>=0.0.1a20",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["generator"]
+addopts = [
+  "--strict-markers",
+  "--strict-config",
+  "--import-mode=importlib",
+]

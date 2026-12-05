@@ -1,0 +1,14 @@
+summary: Borrow, return and follow loans, branch by branch
+reads: [branch_id]
+roles:
+  librarian:
+    can: Lend and take back for anyone at the branch
+    includes: [member]
+  member:
+    can: Borrow, renew and see its own loans
+  auditor:
+    can: Read every loan of the branch, change nothing
+  inter-branch:
+    can: Move a title between two branches
+    status: planned
+default_role: member

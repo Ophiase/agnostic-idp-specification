@@ -1,0 +1,5 @@
+client_name: Nightly overdue notifier
+grant_types: [client_credentials]
+token_endpoint_auth_method: client_secret_basic
+audiences:
+  loans-api: [auditor]

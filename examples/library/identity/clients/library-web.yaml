@@ -1,0 +1,8 @@
+client_name: Library website
+grant_types: [authorization_code, refresh_token]
+token_endpoint_auth_method: none
+redirect_uris: [http://localhost:5173/callback]
+post_logout_redirect_uris: [http://localhost:5173/]
+audiences:
+  catalog-api: []
+  loans-api: []

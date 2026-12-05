@@ -1,0 +1,5 @@
+client_name: Publisher feed importer
+grant_types: [client_credentials]
+token_endpoint_auth_method: private_key_jwt
+audiences:
+  catalog-api: [curator]

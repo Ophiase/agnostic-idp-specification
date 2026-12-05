@@ -1,0 +1,8 @@
+summary: Search and edit the catalog of every branch
+roles:
+  curator:
+    can: Add, edit and withdraw titles
+    includes: [reader]
+  reader:
+    can: Search titles and see their availability
+default_role: reader

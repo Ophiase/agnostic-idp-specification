@@ -1,0 +1,78 @@
+mod agent
+
+example := "examples/library/identity"
+
+default:
+    @just --list --list-submodules
+
+[group("install")]
+[doc("Create the uv environment: the generator and its dev tools")]
+install:
+    uv sync
+
+[group("standard")]
+[doc("Validate identity folders against the standard: just validate examples/library/identity")]
+validate *folders=example:
+    uv run symbolon check {{ folders }}
+
+[group("standard")]
+[doc("Render every target of identity folders into build/<universe>/")]
+build *folders=example:
+    uv run symbolon build {{ folders }} --out build
+
+[group("standard")]
+[doc("Render the example and compile every binding the machine has a toolchain for")]
+[script("bash")]
+bindings: build
+    set -euo pipefail
+    out=$(mktemp -d)
+    trap 'rm -rf "$out"' EXIT
+    uv run ty check build/library/python
+    if command -v rustc >/dev/null; then rustc --edition 2021 --crate-type lib build/library/rust/library_identity.rs -o "$out/lib.rlib"; fi
+    if command -v node >/dev/null; then node --experimental-strip-types --no-warnings --check build/library/typescript/library-identity.ts; fi
+    if command -v dotnet >/dev/null; then
+        dotnet new classlib -o "$out/probe" >/dev/null && rm "$out/probe/Class1.cs"
+        cp build/library/csharp/LibraryIdentity.cs "$out/probe/"
+        dotnet build "$out/probe" -nologo -v q
+    fi
+
+[group("dev")]
+[doc("Rewrite the code with ruff, then type-check it with ty")]
+precommit:
+    uv run ruff check . --fix
+    uv run ruff format .
+    uv run ty check generator
+
+[group("dev")]
+[doc("Report style and typing defects without changing the code")]
+lint:
+    uv run ruff check .
+    uv run ruff format --check .
+    uv run ty check generator
+
+[group("dev")]
+[doc("Run the generator's tests")]
+test:
+    uv run pytest
+
+[group("dev")]
+[doc("Check the markdown of the repository")]
+rumdl:
+    rumdl check .
+
+[group("dev")]
+[doc("Everything that must pass before declaring work done")]
+check: lint test validate bindings rumdl
+
+[group("dev")]
+[doc("Run the project's and the portable checks over every changed file")]
+[script("bash")]
+guards:
+    status=0
+    for check in markdown french comment-slop no-suppression no-module-docstring one-class no-protocol callable-alias hardcoded-url portable folder-size yaml-extension config-format file-length version; do
+        just _guard "$check" || status=1
+    done
+    exit $status
+
+_guard check:
+    @.agents/portable/checks/changed-files.sh | xargs -r -d '\n' .agents/checks/run.sh {{ check }}

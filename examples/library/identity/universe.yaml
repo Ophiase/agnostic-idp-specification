@@ -1,0 +1,9 @@
+symbolon: "0.1"
+name: library
+summary: A public library network, its catalog and its loans
+claims:
+  branch_id:
+    summary: The branch the caller works at or borrows from
+    type: string
+    format: uuid
+    example: 6f1c2b7e-3d0a-4c55-9a51-0f2a8e4b9d13
