@@ -98,9 +98,10 @@ adoption:
 | [Keycloak](providers/keycloak/README.md) | very high, open source | | ✅ |
 | [OpenIddict](specification/profiles/openiddict.yaml) | .NET hosts | | ✅ |
 | mock-oauth2-server | tests | | ✅ |
-| Microsoft Entra ID | very high, enterprise | 1 | ❌ |
-| Okta and Auth0 | very high, enterprise and SaaS | 1 | ❌ |
-| Amazon Cognito | high, AWS | 2 | ❌ |
+| [Microsoft Entra ID](providers/entra-id/README.md) | very high, enterprise | 1 | 🟠 |
+| [Auth0](providers/auth0/README.md) | very high, SaaS | 1 | 🟠 |
+| Okta | very high, enterprise | 1 | ❌ |
+| [Amazon Cognito](providers/cognito/README.md) | high, AWS | 2 | 🟠 |
 | Google Identity Platform | high, Google Cloud and Firebase | 2 | ❌ |
 | Zitadel | growing, open source | 3 | ❌ |
 | Authentik | growing, self-hosted | 3 | ❌ |
@@ -108,21 +109,30 @@ adoption:
 | Ory Hydra | cloud-native | 4 | ❌ |
 | Spring Authorization Server | JVM hosts | 4 | ❌ |
 
+✅ supported: the setup is rendered and its shape checked; only the mock's
+tokens are checked live so far. 🟠 experimental:
+the Terraform is rendered and passes `terraform validate`, but was never
+applied, and its tokens differ from the standard in ways its page lists.
+
 Adoption is an estimate of market presence, not a measure, and a priority
 is a tier: providers of one tier come in no set order. The cloud
 providers cannot run in a container: their conformance test needs an
 account, which CI holds as a secret.
 
-The bindings a service imports, the same whatever the provider:
+The bindings a service imports, the same whatever the provider. A binding is
+worth most where services check identity provider tokens themselves, so the
+adoption is that of the language for such services:
 
-| Language | Supported |
-| --- | --- |
-| [Python](bindings/python/README.md) | ✅ |
-| [TypeScript](bindings/typescript/README.md) | ✅ |
-| [C#](bindings/csharp/README.md) | ✅ |
-| [Rust](bindings/rust/README.md) | ✅ |
-| Java and Kotlin | ❌ |
-| Go | ❌ |
+| Language | Adoption for services checking tokens | Priority | Supported |
+| --- | --- | --- | --- |
+| [Python](bindings/python/README.md) | very high, FastAPI and Django | | ✅ |
+| [TypeScript](bindings/typescript/README.md) | very high, Node and NestJS | | ✅ |
+| [C#](bindings/csharp/README.md) | very high, ASP.NET Core | | ✅ |
+| [Rust](bindings/rust/README.md) | growing, niche | | ✅ |
+| Java and Kotlin | very high, Spring Security | 1 | ❌ |
+| Go | high, microservices and gateways | 2 | ❌ |
+| PHP | high on the web, sessions more often than tokens | 3 | ❌ |
+| Ruby | medium, sessions more often than tokens | 4 | ❌ |
 
 ## The declaration
 
@@ -196,7 +206,7 @@ uv run agnids build path/to/identity --target keycloak --target python
 | [examples/library/infra/](examples/library/infra/README.md) | the service in a container behind a mock provider, and `just demo` |
 | [generator/](generator/README.md) | the reference generator, Python |
 | [bindings/](bindings/README.md) | what each language gets, and how a service uses it |
-| [providers/](providers/keycloak/README.md) | how a rendered setup is applied to each provider |
+| [providers/](providers) | per provider: what is rendered, how it is applied, how its token differs |
 | [docs/choices/](docs/choices) | why [Python](docs/choices/generator-language.md) and [YAML](docs/choices/declaration-format.md), and what could replace them |
 
 ## Status
