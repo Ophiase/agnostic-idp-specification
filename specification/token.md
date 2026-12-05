@@ -1,5 +1,5 @@
 ---
-up: "[Symbolon](./README.md)"
+up: "[Agnids](./README.md)"
 next: "[Connectors](./connectors.md)"
 ---
 

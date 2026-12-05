@@ -1,5 +1,5 @@
 ---
-up: "[Symbolon](./README.md)"
+up: "[Agnids](./README.md)"
 ---
 
 # Conformance
@@ -27,7 +27,7 @@ Replacing a provider is running the same test against the new one.
 
 ## Today
 
-- The reference generator validates declarations (`symbolon check`).
+- The reference generator validates declarations (`agnids check`).
 - Its tests hold every mock token of every example to its audience's schema.
 - The live provider test, against Keycloak and the mock in containers, is the
   next iteration.

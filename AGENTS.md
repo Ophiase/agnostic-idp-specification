@@ -5,11 +5,11 @@ through `.claude/CLAUDE.md`.
 
 ## What this project is
 
-Symbolon, an open standard for declaring what a universe of services needs
-from any identity provider (audiences, roles, clients, claims), and its
-reference generator: from one declaration, a provider's setup (Keycloak, a
-mock, OpenIddict) and the code a service imports (Python, TypeScript, C#,
-Rust).
+The Agnostic IdP Specification (agnids), an open standard for declaring what
+a universe of services needs from any identity provider (audiences, roles,
+clients, claims), and its reference generator: from one declaration, a
+provider's setup (Keycloak, a mock, OpenIddict) and the code a service
+imports (Python, TypeScript, C#, Rust).
 
 ## Language
 

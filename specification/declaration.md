@@ -1,5 +1,5 @@
 ---
-up: "[Symbolon](./README.md)"
+up: "[Agnids](./README.md)"
 next: "[Token](./token.md)"
 ---
 
@@ -28,7 +28,7 @@ identity/
 ## `universe.yaml`
 
 ```yaml
-symbolon: "0.1"
+agnids: "0.1"
 name: library
 summary: A public library network, its catalog and its loans
 claims:

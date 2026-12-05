@@ -13,12 +13,12 @@ install:
 [group("standard")]
 [doc("Validate identity folders against the standard: just validate examples/library/identity")]
 validate *folders=example:
-    uv run symbolon check {{ folders }}
+    uv run agnids check {{ folders }}
 
 [group("standard")]
 [doc("Render every target of identity folders into build/<universe>/")]
 build *folders=example:
-    uv run symbolon build {{ folders }} --out build
+    uv run agnids build {{ folders }} --out build
 
 [group("standard")]
 [doc("Render the example and compile every binding the machine has a toolchain for")]

@@ -1,6 +1,6 @@
 # Python binding
 
-`symbolon build <identity> --target python` writes `<universe>_identity.py`:
+`agnids build <identity> --target python` writes `<universe>_identity.py`:
 standard library only, Python 3.13 or later.
 
 ```python

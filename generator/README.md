@@ -4,10 +4,10 @@ The reference implementation of the [connectors](../specification/connectors.md)
 reads one or several `identity/` folders and renders every target.
 
 ```sh
-uv run symbolon check examples/library/identity
-uv run symbolon targets
-uv run symbolon build examples/library/identity            # into build/library/
-uv run symbolon build a/identity b/identity --target keycloak
+uv run agnids check examples/library/identity
+uv run agnids targets
+uv run agnids build examples/library/identity            # into build/library/
+uv run agnids build a/identity b/identity --target keycloak
 ```
 
 ```mermaid
@@ -38,7 +38,7 @@ graph LR
 ```
 
 - A target is a `Target` subclass with a name;
-  [catalog.py](src/symbolon/targets/catalog.py) lists them.
+  [catalog.py](src/agnids/targets/catalog.py) lists them.
 - Typed end to end: every name is a `NewType` (`AudienceName`, `RoleName`,
   `ClientId`…), every closed value a `StrEnum`, every file read through a
   frozen pydantic document, every output a `JsonValue`.

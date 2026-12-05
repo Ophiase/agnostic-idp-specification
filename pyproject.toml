@@ -1,17 +1,17 @@
 [project]
-name = "symbolon-workspace"
+name = "agnids-workspace"
 version = "0.1.0"
-description = "Symbolon: declare what a universe of services needs from any identity provider."
+description = "Agnids: declare what a universe of services needs from any identity provider."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.14"
-dependencies = ["symbolon"]
+dependencies = ["agnids"]
 
 [tool.uv]
 package = false
 
 [tool.uv.sources]
-symbolon = { workspace = true }
+agnids = { workspace = true }
 
 [tool.uv.workspace]
 members = ["generator"]

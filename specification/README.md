@@ -1,12 +1,10 @@
-# Symbolon 0.1 (draft)
+# Agnostic IdP Specification 0.1 (draft)
 
 What a universe of services needs from an identity provider, declared once,
-in files no provider owns.
+in files no provider owns. Agnids for short.
 
-- a *symbolon* (σύμβολον): a token broken in two, each party keeping a half;
-  the halves matching proved who was who
-- here the declaration is one half, the provider's configuration the other:
-  the generator cuts both from the same piece
+- the declaration is owned by the services, the provider's configuration is
+  rendered from it
 - the provider becomes **cattle**: replacing it is a new target, not a
   rewrite of every service
 

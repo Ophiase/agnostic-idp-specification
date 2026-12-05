@@ -1,10 +1,10 @@
 # C# binding
 
-`symbolon build <identity> --target csharp` writes `<Universe>Identity.cs`:
+`agnids build <identity> --target csharp` writes `<Universe>Identity.cs`:
 one static class per audience, .NET 8 or later, implicit usings on.
 
 ```csharp
-using Symbolon.Library;
+using Agnids.Library;
 
 var roles = LoansApi.Expand(User.FindAll("roles").Select(claim => claim.Value));
 if (!roles.Contains(LoansApi.Role.Librarian)) return Forbid();

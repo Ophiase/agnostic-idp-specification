@@ -1,6 +1,6 @@
 # TypeScript binding
 
-`symbolon build <identity> --target typescript` writes
+`agnids build <identity> --target typescript` writes
 `<universe>-identity.ts`: no dependency, ES2022 (`Object.hasOwn`).
 
 ```ts

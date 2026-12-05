@@ -1,4 +1,4 @@
-# Symbolon
+# Agnostic IdP Specification
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
 [![Status: draft 0.1](https://img.shields.io/badge/status-draft%200.1-orange.svg)](specification/README.md)
@@ -14,13 +14,14 @@ is not: it lives in a provider's console, in a realm export, in a
 `realm_access.roles` path hardcoded in three services, and in a document
 nobody updates. Changing provider means finding all of it.
 
-Symbolon makes the identity provider **cattle, not a pet**: an application
+Agnids makes the identity provider **cattle, not a pet**: an application
 engineer writes a ten-line file per API, and never meets a realm, a mapper or
 a claim path.
 
 ## Summary
 
 - [How it works](#how-it-works)
+- [Support](#support)
 - [The declaration](#the-declaration)
 - [Quickstart](#quickstart)
 - [Layout](#layout)
@@ -39,7 +40,7 @@ graph LR
         clients["clients/*.yaml"]
         universe ~~~ audiences ~~~ clients
     end
-    generator{{"symbolon build"}}
+    generator{{"agnids build"}}
     subgraph providers ["`**Providers**`"]
         direction LR
         keycloak(["Keycloak"]) ~~~ mock(["mock-oauth2"])
@@ -85,6 +86,35 @@ is a service importing its binding. The pale node is planned.
   [conformance test](specification/conformance.md).
 - **The code** stops knowing which provider issued the token: the binding
   says which audience, which roles, what they include.
+
+## Support
+
+The identity providers a declaration configures, in order of priority:
+
+| Identity provider | Supported |
+| --- | --- |
+| [Keycloak](providers/keycloak/README.md) | ✅ |
+| [OpenIddict](specification/profiles/openiddict.yaml) | ✅ |
+| mock-oauth2-server | ✅ |
+| Zitadel | ❌ |
+| Authentik | ❌ |
+| Ory Hydra | ❌ |
+| Microsoft Entra ID | ❌ |
+| Auth0 and Okta | ❌ |
+| Duende IdentityServer | ❌ |
+| Spring Authorization Server | ❌ |
+| Amazon Cognito | ❌ |
+
+The bindings a service imports, the same whatever the provider:
+
+| Language | Supported |
+| --- | --- |
+| [Python](bindings/python/README.md) | ✅ |
+| [TypeScript](bindings/typescript/README.md) | ✅ |
+| [C#](bindings/csharp/README.md) | ✅ |
+| [Rust](bindings/rust/README.md) | ✅ |
+| Java and Kotlin | ❌ |
+| Go | ❌ |
 
 ## The declaration
 
@@ -145,7 +175,7 @@ just bindings                 # compile the bindings with the toolchains present
 Any folder:
 
 ```sh
-uv run symbolon build path/to/identity --target keycloak --target python
+uv run agnids build path/to/identity --target keycloak --target python
 ```
 
 ## Layout
@@ -156,13 +186,14 @@ uv run symbolon build path/to/identity --target keycloak --target python
 | [examples/library/](examples/library/identity) | a neutral universe: a catalog, loans, three clients |
 | [generator/](generator/README.md) | the reference generator, Python |
 | [bindings/](bindings/README.md) | what each language gets, and how a service uses it |
+| [providers/](providers/keycloak/README.md) | how a rendered setup is applied to each provider |
 
 ## Status
 
 A **draft**, version 0.1: the shape is open to discussion, with identity
-providers and their hosts first. The Keycloak realm, the mock and the OpenIddict
-seed are rendered and their shape checked; the live conformance test against
-running providers is the next step.
+providers and their hosts first. A shipped provider's setup is rendered and its
+shape checked; the live conformance test against running providers is the
+next step.
 
 ## Contributors
 

@@ -1,17 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:symbolon:0.1:universe",
+  "$id": "urn:agnids:0.1:universe",
   "title": "Universe",
   "description": "identity/universe.yaml: the universe's name and the claims of its own that its tokens carry.",
   "type": "object",
   "required": [
-    "symbolon",
+    "agnids",
     "name",
     "summary"
   ],
   "additionalProperties": false,
   "properties": {
-    "symbolon": {
+    "agnids": {
       "description": "The version of the standard the declaration follows.",
       "const": "0.1"
     },

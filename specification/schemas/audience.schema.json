@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:symbolon:0.1:audience",
+  "$id": "urn:agnids:0.1:audience",
   "title": "Audience",
   "description": "identity/audiences/<aud>.yaml: one resource server, its roles and the claims it reads. The file name is its aud.",
   "type": "object",

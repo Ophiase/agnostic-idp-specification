@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:symbolon:0.1:profile",
+  "$id": "urn:agnids:0.1:profile",
   "title": "Profile",
   "description": "Where a provider puts what the standard expects, so a runtime can normalize its tokens.",
   "type": "object",

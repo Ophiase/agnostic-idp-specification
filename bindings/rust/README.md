@@ -1,6 +1,6 @@
 # Rust binding
 
-`symbolon build <identity> --target rust` writes `<universe>_identity.rs`:
+`agnids build <identity> --target rust` writes `<universe>_identity.rs`:
 one module per audience, no dependency; the `Claims` structs derive
 `serde::Deserialize` under a `serde` feature.
 

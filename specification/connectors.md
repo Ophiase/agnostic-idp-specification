@@ -1,5 +1,5 @@
 ---
-up: "[Symbolon](./README.md)"
+up: "[Agnids](./README.md)"
 next: "[Conformance](./conformance.md)"
 ---
 
@@ -31,8 +31,9 @@ another implementation is conformant if it renders the same meaning.
 | client, itself | service account + its roles | mapping on `client_id` | `gt:client_credentials` |
 | `client_id` claim | hardcoded-claim mapper | mapping claim | issued by the server |
 
-- Keycloak: the realm imports with `kc.sh import`; every client keeps only the
-  `basic` default scope, so its tokens carry no `realm_access` or
+- Keycloak: one realm per universe, applied as
+  [its page](../providers/keycloak/README.md) describes; every client keeps
+  only the `basic` default scope, so its tokens carry no `realm_access` or
   `resource_access`.
 - mock-oauth2-server: mappings match on the `client_id` form parameter, so a
   machine client sends it in the body (`client_secret_post`) against the mock.

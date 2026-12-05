@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:symbolon:0.1:client",
+  "$id": "urn:agnids:0.1:client",
   "title": "Client",
   "description": "identity/clients/<client_id>.yaml: one OAuth 2.0 client, its RFC 7591 metadata and the audiences it may ask a token for. The file name is its client_id.",
   "type": "object",

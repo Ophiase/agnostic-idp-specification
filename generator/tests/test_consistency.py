@@ -1,6 +1,6 @@
 import pytest
 
-from symbolon.model import (
+from agnids.model import (
     Audience,
     AudienceName,
     AuthMethod,
@@ -13,8 +13,8 @@ from symbolon.model import (
     RoleName,
     UniverseName,
 )
-from symbolon.reading import DeclarationError
-from symbolon.reading.consistency import Consistency
+from agnids.reading import DeclarationError
+from agnids.reading.consistency import Consistency
 
 ARCHIVE = AudienceName("archive-api")
 

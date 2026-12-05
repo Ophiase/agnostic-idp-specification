@@ -1,7 +1,7 @@
 [project]
-name = "symbolon"
+name = "agnids"
 version = "0.1.0"
-description = "Reference generator of the Symbolon standard: one identity declaration, every provider and binding."
+description = "Reference generator of the Agnostic IdP Specification: one identity declaration, every provider and binding."
 license = "Apache-2.0"
 requires-python = ">=3.14"
 dependencies = [
@@ -11,11 +11,11 @@ dependencies = [
 ]
 
 [project.scripts]
-symbolon = "symbolon.cli:main"
+agnids = "agnids.cli:main"
 
 [build-system]
 build-backend = "hatchling.build"
 requires = ["hatchling"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/symbolon"]
+packages = ["src/agnids"]

@@ -1,4 +1,4 @@
-from symbolon.model import Audience, AudienceName, Role, RoleName
+from agnids.model import Audience, AudienceName, Role, RoleName
 
 OWNER, EDITOR, VIEWER = RoleName("owner"), RoleName("editor"), RoleName("viewer")
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:symbolon:0.1:access-token",
+  "$id": "urn:agnids:0.1:access-token",
   "title": "Access token",
   "description": "The claims of a JWT access token as RFC 9068 profiles it, with one audience, once a profile has normalized it. The generator narrows it per audience.",
   "type": "object",

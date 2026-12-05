@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator
 
-from symbolon.reading import DeclarationReader
-from symbolon.targets.providers import MockOAuth2, TokenSchema
+from agnids.reading import DeclarationReader
+from agnids.targets.providers import MockOAuth2, TokenSchema
 
 EXAMPLES = Path(__file__).parents[2] / "examples"
 ISSUED_BY_THE_MOCK = {"iss": "urn:mock", "sub": "someone", "exp": 2, "iat": 1, "jti": "token"}
