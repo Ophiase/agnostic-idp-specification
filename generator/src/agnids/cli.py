@@ -25,7 +25,8 @@ def main() -> int:
     arguments = parser().parse_args()
     if arguments.command == "targets":
         for target in Catalog.targets():
-            print(f"{target.name:12} {target.summary}")
+            maturity = "  (experimental, untested)" if target.experimental else ""
+            print(f"{target.name:12} {target.summary}{maturity}")
         return 0
     try:
         declaration = DeclarationReader().read(arguments.folders)

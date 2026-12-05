@@ -1,6 +1,14 @@
 from agnids.targets import Target
 from agnids.targets.bindings import CSharpBinding, PythonBinding, RustBinding, TypeScriptBinding
-from agnids.targets.providers import KeycloakRealm, MockOAuth2, OpenIddictSeed, TokenSchema
+from agnids.targets.providers import (
+    Auth0Tenant,
+    CognitoUserPool,
+    EntraId,
+    KeycloakRealm,
+    MockOAuth2,
+    OpenIddictSeed,
+    TokenSchema,
+)
 
 
 class Catalog:
@@ -13,6 +21,9 @@ class Catalog:
             KeycloakRealm(),
             MockOAuth2(),
             OpenIddictSeed(),
+            EntraId(),
+            Auth0Tenant(),
+            CognitoUserPool(),
             PythonBinding(),
             TypeScriptBinding(),
             CSharpBinding(),

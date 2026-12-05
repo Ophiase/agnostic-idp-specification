@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from typing import ClassVar
 
 from agnids.model import Audience, ClaimType, Declaration
-from agnids.targets.bindings.identifier import Identifier
+from agnids.targets.identifier import Identifier
 from agnids.targets.rendered_file import RenderedFile
 from agnids.targets.target import Target
 

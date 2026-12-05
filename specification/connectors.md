@@ -41,6 +41,10 @@ another implementation is conformant if it renders the same meaning.
   managers take; the roles are the host's to issue, which is why OpenIddict
   also has a [profile](./profiles/openiddict.yaml).
 
+Entra ID, Auth0 and Cognito have experimental connectors, rendered as
+Terraform; their pages in [providers/](../providers) list where their
+tokens still differ from the standard.
+
 The providers planned next, and their order, are in the
 [support table](../README.md#support). A provider is added with its profile
 first, then its connector.

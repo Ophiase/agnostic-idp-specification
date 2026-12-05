@@ -7,4 +7,6 @@
 - Profiles for Keycloak, OpenIddict and the normalized token.
 - The reference generator: token schemas, Keycloak, mock-oauth2-server and
   OpenIddict; Python, TypeScript, C# and Rust bindings.
-- An example universe, a public library network.
+- Experimental Terraform for Microsoft Entra ID, Auth0 and Amazon Cognito.
+- An example universe, a public library network, with a FastAPI service run
+  behind the mock provider.

@@ -43,6 +43,16 @@ bindings: build
 service-binding:
     just --justfile examples/library/service/justfile binding
 
+[group("standard")]
+[doc("Check the rendered Terraform against each provider's schema; downloads the providers, applies nothing")]
+[script("bash")]
+terraform: build
+    set -euo pipefail
+    for provider in entra-id auth0 cognito; do
+        terraform -chdir="build/library/$provider" init -backend=false -input=false >/dev/null
+        terraform -chdir="build/library/$provider" validate
+    done
+
 [group("dev")]
 [doc("Rewrite the code with ruff, then type-check it with ty")]
 precommit: service-binding
