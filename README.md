@@ -89,14 +89,12 @@ is a service importing its binding. The pale node is planned.
 
 ## Support
 
-The identity providers a declaration configures. A team starts on any of
-them and moves to the one its company runs, so the priority follows
-adoption:
+The identity providers a declaration configures, by adoption:
 
 | Identity provider | Adoption | Priority | Supported |
 | --- | --- | --- | --- |
 | [Keycloak](providers/keycloak/README.md) | very high, open source | | ✅ |
-| [OpenIddict](specification/profiles/openiddict.yaml) | .NET hosts | | ✅ |
+| [OpenIddict](specification/profiles/openiddict.yaml) | .NET hosts | | 🟡 |
 | mock-oauth2-server | tests | | ✅ |
 | [Microsoft Entra ID](providers/entra-id/README.md) | very high, enterprise | 1 | 🟠 |
 | [Auth0](providers/auth0/README.md) | very high, SaaS | 1 | 🟠 |
@@ -109,19 +107,16 @@ adoption:
 | Ory Hydra | cloud-native | 4 | ❌ |
 | Spring Authorization Server | JVM hosts | 4 | ❌ |
 
-✅ supported: the setup is rendered and its shape checked; only the mock's
-tokens are checked live so far. 🟠 experimental:
-the Terraform is rendered and passes `terraform validate`, but was never
-applied, and its tokens differ from the standard in ways its page lists.
+- ✅ **tested live**: [`just e2e`](e2e/README.md) holds its tokens to the
+  declaration.
+- 🟡 **rendered**: the setup's shape is checked, its tokens are not.
+- 🟠 **experimental**: the Terraform passes `terraform validate`, was never
+  applied, and its tokens differ as its page lists.
+- **Adoption** is an estimate; a **priority** is a tier, unordered within.
+- A cloud provider runs in no container: its live test needs an account.
 
-Adoption is an estimate of market presence, not a measure, and a priority
-is a tier: providers of one tier come in no set order. The cloud
-providers cannot run in a container: their conformance test needs an
-account, which CI holds as a secret.
-
-The bindings a service imports, the same whatever the provider. A binding is
-worth most where services check identity provider tokens themselves, so the
-adoption is that of the language for such services:
+The bindings a service imports, whatever the provider, by adoption among
+services that check tokens themselves:
 
 | Language | Adoption for services checking tokens | Priority | Supported |
 | --- | --- | --- | --- |
@@ -133,6 +128,8 @@ adoption is that of the language for such services:
 | Go | high, microservices and gateways | 2 | ❌ |
 | PHP | high on the web, sessions more often than tokens | 3 | ❌ |
 | Ruby | medium, sessions more often than tokens | 4 | ❌ |
+
+✅ type-checked or compiled by `just bindings`.
 
 ## The declaration
 
