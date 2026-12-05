@@ -1,0 +1,27 @@
+spec: 1
+
+identity:
+  name: symbolon
+  holder: the contributors
+  nature: open-source
+  visibility: public
+  since: 2026
+
+audience:
+  - application engineers who need tokens but not an identity provider
+  - identity providers and their hosts, who receive one declaration
+  - platform teams that swap providers
+
+lifecycle:
+  stage: draft
+  registries: {}
+  ci:
+    mode: manual
+    activation: consent
+
+agent:
+  autonomy:
+    commit: never
+    push: never
+    version-bump: allowed
+    commit-when: asked
