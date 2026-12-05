@@ -1,0 +1,5 @@
+profile: normalized
+summary: A token already in the standard's shape, as every generated provider configuration emits it
+roles_claim: roles
+roles_format: list
+ignored_roles: []

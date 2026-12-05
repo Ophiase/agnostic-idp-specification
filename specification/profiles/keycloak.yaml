@@ -1,0 +1,8 @@
+profile: keycloak
+summary: A Keycloak realm not configured by the generator, read as Keycloak emits it by default
+roles_claim: resource_access.{aud}.roles
+roles_format: list
+ignored_roles:
+  - offline_access
+  - uma_authorization
+  - default-roles-*

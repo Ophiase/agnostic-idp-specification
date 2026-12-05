@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:symbolon:0.1:profile",
+  "title": "Profile",
+  "description": "Where a provider puts what the standard expects, so a runtime can normalize its tokens.",
+  "type": "object",
+  "required": [
+    "profile",
+    "summary",
+    "roles_claim",
+    "roles_format",
+    "ignored_roles"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "roles_claim": {
+      "description": "A dotted path into the token; {aud} stands for the audience being read.",
+      "type": "string"
+    },
+    "roles_format": {
+      "enum": [
+        "list",
+        "list-or-string",
+        "space-separated"
+      ]
+    },
+    "ignored_roles": {
+      "description": "Roles the provider adds on its own; a trailing * matches a prefix.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:symbolon:0.1:universe",
+  "title": "Universe",
+  "description": "identity/universe.yaml: the universe's name and the claims of its own that its tokens carry.",
+  "type": "object",
+  "required": [
+    "symbolon",
+    "name",
+    "summary"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "symbolon": {
+      "description": "The version of the standard the declaration follows.",
+      "const": "0.1"
+    },
+    "name": {
+      "$ref": "#/$defs/identifier"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "claims": {
+      "description": "Claims beyond RFC 9068, by name, as they appear at the top level of the token.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/claim_name"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/claim"
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*[a-z0-9]$"
+    },
+    "claim_name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "not": {
+        "enum": [
+          "iss",
+          "sub",
+          "aud",
+          "exp",
+          "nbf",
+          "iat",
+          "jti",
+          "client_id",
+          "scope",
+          "roles",
+          "groups",
+          "entitlements",
+          "auth_time",
+          "acr",
+          "amr"
+        ]
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "summary",
+        "type",
+        "example"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "integer",
+            "boolean",
+            "string-list"
+          ]
+        },
+        "format": {
+          "enum": [
+            "uuid",
+            "uri",
+            "email"
+          ]
+        },
+        "example": {
+          "description": "A value the mock provider issues, and the bindings' tests use."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+profile: openiddict
+summary: An OpenIddict server whose host adds the role claim to the access token
+roles_claim: role
+roles_format: list-or-string
+ignored_roles: []

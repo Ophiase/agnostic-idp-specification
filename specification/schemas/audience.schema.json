@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:symbolon:0.1:audience",
+  "title": "Audience",
+  "description": "identity/audiences/<aud>.yaml: one resource server, its roles and the claims it reads. The file name is its aud.",
+  "type": "object",
+  "required": [
+    "summary",
+    "roles"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "summary": {
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/status"
+    },
+    "reads": {
+      "description": "The universe's claims this audience requires in every token.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "roles": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*[a-z0-9]$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/role"
+      }
+    },
+    "default_role": {
+      "description": "The role a new user of the provider receives for this audience.",
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "status": {
+      "enum": [
+        "live",
+        "in-progress",
+        "planned"
+      ]
+    },
+    "role": {
+      "type": "object",
+      "required": [
+        "can"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "can": {
+          "description": "What the role allows, in one line, for a human reviewer.",
+          "type": "string"
+        },
+        "includes": {
+          "description": "The roles of the same audience this one implies.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        }
+      }
+    }
+  }
+}
