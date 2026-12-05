@@ -6,6 +6,11 @@
 [![Justfile](https://img.shields.io/badge/just-available-brightgreen.svg)](https://just.systems/man/en/)
 [![Kanon](https://img.shields.io/badge/%3C%3E-Kanon-blueviolet.svg)](.agents/kanon.md)
 
+> [!WARNING]
+> A draft, written mostly by AI agents under a maintainer's direction. Not
+> vibe-coded: every change passes the same gate, and [how it is
+> built](#how-it-is-built) says what that gate holds.
+
 **Declare what your services expect from a JWT once. Derive the identity
 provider's setup, and the code that reads the token, from it.**
 
@@ -214,9 +219,27 @@ uv run agnids build path/to/identity --target keycloak --target python
 ## Status
 
 A **draft**, version 0.1: the shape is open to discussion, with identity
-providers and their hosts first. A shipped provider's setup is rendered and its
-shape checked; the live conformance test against running providers is the
-next step.
+providers and their hosts first. Keycloak, OpenIddict and the mock are tested
+live by [`just e2e`](e2e/README.md); the others are rendered and checked
+for shape only.
+
+## How it is built
+
+Mostly by AI agents, held by rules and checks rather than by review alone:
+
+- [AGENTS.md](AGENTS.md): the instructions every agent reads first, the
+  order a change follows, and what it must never do.
+- [.agents/rules/](.agents/rules) and [.agents/portable/rules/](.agents/portable/rules):
+  typing, layout, comments, configuration; each rule has a check in
+  [.agents/checks/](.agents/checks).
+- `just agent gate`: lint, types, tests, the example, the bindings, the
+  markdown, then every check on the changed files. Nothing is declared done
+  before it passes.
+- `just e2e`: the providers run in containers, and their real tokens are
+  held to the declaration.
+
+Taking the project over means keeping that gate green; the rules say why
+each check exists.
 
 ## Contributors
 
