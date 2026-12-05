@@ -5,26 +5,37 @@ description = "Agnids: declare what a universe of services needs from any identi
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.14"
-dependencies = ["agnids"]
+dependencies = [
+  "agnids",
+  "loans-service",
+]
 
 [tool.uv]
 package = false
 
 [tool.uv.sources]
 agnids = { workspace = true }
+loans-service = { workspace = true }
 
 [tool.uv.workspace]
-members = ["generator"]
+members = [
+  "generator",
+  "examples/library/service",
+]
 
 [dependency-groups]
 dev = [
+  "httpx2>=2.18",
   "pytest>=9",
   "ruff>=0.14",
   "ty>=0.0.1a20",
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["generator"]
+testpaths = [
+  "generator",
+  "examples",
+]
 addopts = [
   "--strict-markers",
   "--strict-config",

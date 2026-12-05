@@ -184,9 +184,11 @@ uv run agnids build path/to/identity --target keycloak --target python
 | --- | --- |
 | [specification/](specification/README.md) | the standard: pages, [schemas](specification/schemas), [profiles](specification/profiles) |
 | [examples/library/](examples/library/identity) | a neutral universe: a catalog, loans, three clients |
+| [examples/library/service/](examples/library/service/README.md) | the loans API in FastAPI: a check that the binding is usable in practice |
 | [generator/](generator/README.md) | the reference generator, Python |
 | [bindings/](bindings/README.md) | what each language gets, and how a service uses it |
 | [providers/](providers/keycloak/README.md) | how a rendered setup is applied to each provider |
+| [docs/choices/](docs/choices) | why [Python](docs/choices/generator-language.md) and [YAML](docs/choices/declaration-format.md), and what could replace them |
 
 ## Status
 

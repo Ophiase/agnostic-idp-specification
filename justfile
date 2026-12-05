@@ -36,23 +36,29 @@ bindings: build
         dotnet build "$out/probe" -nologo -v q
     fi
 
+[group("standard")]
+[doc("Render the example's Python binding into its service")]
+service-binding:
+    uv run agnids build {{ example }} --target python --out build
+    cp build/library/python/library_identity.py examples/library/service/src/loans_service/
+
 [group("dev")]
 [doc("Rewrite the code with ruff, then type-check it with ty")]
-precommit:
+precommit: service-binding
     uv run ruff check . --fix
     uv run ruff format .
-    uv run ty check generator
+    uv run ty check generator examples/library/service
 
 [group("dev")]
 [doc("Report style and typing defects without changing the code")]
-lint:
+lint: service-binding
     uv run ruff check .
     uv run ruff format --check .
-    uv run ty check generator
+    uv run ty check generator examples/library/service
 
 [group("dev")]
 [doc("Run the generator's tests")]
-test:
+test: service-binding
     uv run pytest
 
 [group("dev")]
