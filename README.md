@@ -220,5 +220,6 @@ next step.
 
 ## Contributors
 
-The repository's history names them; the license is
-[Apache 2.0](LICENSE).
+- **Phorcys** ([@Ophiase](https://github.com/Ophiase)): author
+
+The license is [Apache 2.0](LICENSE).
