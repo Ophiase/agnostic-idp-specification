@@ -1,0 +1,7 @@
+[doc("Validate the declaration against the standard")]
+check:
+    uv run agnids check .
+
+[doc("Render every target of the declaration into build/library/")]
+build:
+    uv run agnids build . --out ../../../build

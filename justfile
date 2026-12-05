@@ -27,6 +27,8 @@ bindings: build
     set -euo pipefail
     out=$(mktemp -d)
     trap 'rm -rf "$out"' EXIT
+    uv run ruff check --no-respect-gitignore build/library/python
+    uv run ruff format --check --no-respect-gitignore build/library/python
     uv run ty check build/library/python
     if command -v rustc >/dev/null; then rustc --edition 2021 --crate-type lib build/library/rust/library_identity.rs -o "$out/lib.rlib"; fi
     if command -v node >/dev/null; then node --experimental-strip-types --no-warnings --check build/library/typescript/library-identity.ts; fi
@@ -39,8 +41,7 @@ bindings: build
 [group("standard")]
 [doc("Render the example's Python binding into its service")]
 service-binding:
-    uv run agnids build {{ example }} --target python --out build
-    cp build/library/python/library_identity.py examples/library/service/src/loans_service/
+    just --justfile examples/library/service/justfile binding
 
 [group("dev")]
 [doc("Rewrite the code with ruff, then type-check it with ty")]

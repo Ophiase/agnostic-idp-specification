@@ -1,0 +1,17 @@
+mod identity
+mod service
+
+default:
+    @just --list --list-submodules
+
+[doc("Validate the declaration, then render it into the service's binding")]
+contract: identity::check service::binding
+
+[doc("Fix, format and type-check the service")]
+precommit: service::precommit
+
+[doc("Run the service's tests")]
+test: service::test
+
+[doc("Serve the service on port 8000")]
+run: service::run
