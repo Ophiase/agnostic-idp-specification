@@ -10,13 +10,21 @@ with the enum generated from [loans-api.yaml](../identity/audiences/loans-api.ya
 no claim path, no provider name, no role spelt as a string.
 
 ```python
-Member = Annotated[LoansApiToken, Depends(Requires(Role.MEMBER))]
-Librarian = Annotated[LoansApiToken, Depends(Requires(Role.LIBRARIAN))]
-
-
-@app.post("/loans/{loan_id}/return")
-def take_back(loan_id: int, token: Librarian) -> Loan: ...
+class LoansRouter:
+    def take_back(self, loan_id: int, credential: Credential) -> Loan:
+        caller = self._verifier.caller(credential.credentials)
+        caller.require(Role.LIBRARIAN)
+        caller.require_branch(self._book.get(loan_id).branch_id)
+        return self._book.take_back(loan_id)
 ```
+
+| Class | Holds |
+| --- | --- |
+| `LoansRouter` | the routes, each one naming the role it needs |
+| `TokenVerifier` | signature, issuer, expiry, audience, with the provider's key set |
+| `Caller` | who called: subject, client, expanded roles, branch |
+| `LoanBook` | the loans, in memory |
+| `LoansApp` | the service, assembled from what it depends on |
 
 | Route | Needs | Typical caller |
 | --- | --- | --- |
@@ -36,5 +44,6 @@ just test                     # renders the binding, then runs the route tests
 
 The binding, `library_identity.py`, is rendered by `just service-binding` and
 never committed: the declaration is its only source. The tests sign their
-tokens with a key of their own; against a provider, the service reads
-`LOANS_API_ISSUER` and `LOANS_API_JWKS_URL`.
+tokens with a key of their own. Against a provider, `LoansApp.from_environment`
+reads `LOANS_API_ISSUER` and `LOANS_API_JWKS_URL`, for
+`uvicorn --factory loans_service.app:LoansApp.from_environment`.
