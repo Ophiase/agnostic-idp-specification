@@ -37,13 +37,14 @@ class PythonBinding(Target):
     summary: ClassVar[str] = "A Python module: a StrEnum of roles per audience, a TypedDict token"
 
     def render(self, declaration: Declaration) -> tuple[RenderedFile, ...]:
-        body = (
+        body = tuple(
             line
             for audience in declaration.audiences
             for line in (*self._roles(audience), *self._token(audience, declaration))
         )
+        after_imports = body[1:]
         module = f"python/{Identifier(declaration.name).snake}_identity.py"
-        return (RenderedFile.lines(module, (*HEADER, *body)),)
+        return (RenderedFile.lines(module, (*HEADER, *after_imports)),)
 
     @staticmethod
     def _roles(audience: Audience) -> Iterator[str]:
@@ -56,10 +57,10 @@ class PythonBinding(Target):
         yield ""
         for role_name in audience.role_names:
             yield f'    {Identifier(role_name).screaming} = "{role_name}"'
-        yield from ("", "    @property", f'    def implied(self) -> frozenset["{role}"]:')
+        yield from ("", "    @property", f"    def implied(self) -> frozenset[{role}]:")
         yield f"        return {table}[self]"
         yield from ("", "    @classmethod")
-        yield f'    def expand(cls, granted: Iterable[str]) -> frozenset["{role}"]:'
+        yield f"    def expand(cls, granted: Iterable[str]) -> frozenset[{role}]:"
         yield "        known = (cls(role_name) for role_name in granted if role_name in cls)"
         yield f"        return frozenset[{role}]().union(*(role.implied for role in known))"
         yield from ("", "", f"{table}: Final[Mapping[{role}, frozenset[{role}]]] = {{")

@@ -1,7 +1,8 @@
 # Python binding
 
 `agnids build <identity> --target python` writes `<universe>_identity.py`:
-standard library only, Python 3.13 or later.
+standard library only, Python 3.14 or later: annotations are lazy (PEP
+649), so a role enum names itself without quotes.
 
 ```python
 from library_identity import LOANS_API, LoansApiRole, LoansApiToken
